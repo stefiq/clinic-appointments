@@ -3,11 +3,13 @@ package com.clinic.clinic.service;
 import com.clinic.clinic.entity.Patient;
 import com.clinic.clinic.repository.PatientRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class PatientService {
@@ -30,6 +32,7 @@ public class PatientService {
 
   public Patient addPatient(Patient p) {
     repo.addPatient(p);
+
     return p;
   }
 
@@ -45,19 +48,19 @@ public class PatientService {
     );
   }
 
-  public String deletePatientById(long id) {
+  public void deletePatientById(long id) {
     for (Patient p : repo.getListPatients()) {
-      if (p.getId() == id) {
+      if (Objects.equals(p.getId(), id)) {
         repo.deletePatient(p);
-        return "Pacient deleted succesfully.";
+        return;
       }
     }
+
     throw new ResponseStatusException(
             HttpStatus.NOT_FOUND,
             "Patient not found with id " + id
     );
   }
-
   public Patient changePatientInfo(long id, Patient p) throws RuntimeException {
     for (Patient pat : repo.getListPatients()) {
       if (pat.getId() == id) {

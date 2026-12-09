@@ -2,6 +2,8 @@ package com.clinic.clinic.controller;
 
 import com.clinic.clinic.entity.Patient;
 import com.clinic.clinic.service.PatientService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,13 +31,16 @@ public class PatientController {
   }
 
   @PostMapping("/patients")
-  public Patient addPatient(@RequestBody Patient p) {
-    return service.addPatient(p);
+  public ResponseEntity<Patient> addPatient(@RequestBody Patient p) {
+    service.addPatient(p);
+    return ResponseEntity.status(HttpStatus.CREATED).body(p);
   }
 
   @DeleteMapping("/patients/{id}")
-  public String deletePatientById(@PathVariable long id) {
-    return service.deletePatientById(id);
+  public ResponseEntity<Void> deletePatientById(@PathVariable long id) {
+    service.deletePatientById(id);
+
+    return ResponseEntity.noContent().build();
   }
 
   @PutMapping("/patients/{id}")
