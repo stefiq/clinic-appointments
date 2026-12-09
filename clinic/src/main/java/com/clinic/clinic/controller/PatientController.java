@@ -44,13 +44,13 @@ public class PatientController {
   }
 
   @PutMapping("/patients/{id}")
-  public Patient changePatientInfo(@PathVariable long id, @RequestBody Patient p) {
-    return service.changePatientInfo(id, p);
+  public Patient updatePatient(@PathVariable long id, @RequestBody Patient p) {
+    return service.updatePatient(id, p);
   }
 
   // setezi un camp daca in cerere nu e null;
   @PatchMapping("/patients/{id}")
-  public Patient changePatientField(@PathVariable long id, @RequestBody Patient p) {
-    return service.changePatientField(id, p);
+  public Patient patchPatient(@PathVariable long id, @RequestBody Patient p) {
+    return service.patchPatient(id, p);
   }
 }

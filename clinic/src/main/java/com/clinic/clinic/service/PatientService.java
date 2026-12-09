@@ -61,7 +61,7 @@ public class PatientService {
             "Patient not found with id " + id
     );
   }
-  public Patient changePatientInfo(long id, Patient p) throws RuntimeException {
+  public Patient updatePatient(long id, Patient p) throws RuntimeException {
     for (Patient pat : repo.getListPatients()) {
       if (pat.getId() == id) {
         pat.setCnp(p.getCnp());
@@ -79,7 +79,7 @@ public class PatientService {
     );
   }
 
-  public Patient changePatientField(long id, Patient p) throws RuntimeException {
+  public Patient patchPatient(long id, Patient p) throws RuntimeException {
     for (Patient pat : repo.getListPatients()) {
       if (pat.getId() == id) {
         // daca campul nu e null in inlocuiesc, altfel o las asa;
